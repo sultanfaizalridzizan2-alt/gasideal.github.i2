@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Edukasi Fisika | Gas Ideal & Teori Kinetik Gas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#0f172a',
+                            900: '#090d16',
+                            950: '#05080f'
+                        },
+                        science: {
+                            blue: '#0284c7',
+                            cyan: '#06b6d4',
+                            teal: '#0d9488'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi Scrollbar dan Animasi Halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        .math-box {
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            border-left: 4px solid #0284c7;
+        }
+
+        .tab-active {
+            background-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        /* Animasi Api & Es di Lab Simulasi */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+            50% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+        }
+        .animate-flame {
+            animation: flicker 0.4s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.25); }
+            50% { box-shadow: 0 0 25px rgba(6, 182, 212, 0.55); }
+        }
+        .glow-card {
+            animation: pulseGlow 3s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-900 flex flex-col min-h-screen">
+
+    <!-- Top Institutional Banner -->
+    <div class="bg-slate-900 text-slate-300 text-xs py-1.5 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-medium tracking-wide">PORTAL PEMBELAJARAN SAINS & FISIKA DIGITAL • KURIKULUM MERDEKA & OLIMPIADE</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-atom text-cyan-400 mr-1"></i> Termodinamika & Kinetika Gas</span>
+                <button onclick="openQRModal()" class="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1 transition">
+                    <i class="fa-solid fa-qrcode"></i> Bagikan QR Web
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Official Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+                <!-- Logo & Brand -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('materi')">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-slate-900 via-sky-900 to-cyan-600 flex items-center justify-center text-white shadow-md">
+                            <i class="fa-solid fa-flask-vial text-xl text-cyan-300"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-none">
+                                    FISIKA<span class="text-sky-600">LAB</span>.ID
+                                </h1>
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200">Resmi</span>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium mt-0.5">Modul Interaktif Gas Ideal & Teori Kinetik</p>
+                        </div>
+                    </div>
+
+                    <!-- Mobile QR Quick Button -->
+                    <button onclick="openQRModal()" class="md:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-sky-600 border border-slate-200" title="Tampilkan QR Code">
+                        <i class="fa-solid fa-qrcode text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex overflow-x-auto pb-1 md:pb-0 gap-1.5 no-scrollbar" aria-label="Navigasi Utama">
+                    <button id="nav-materi" onclick="switchTab('materi')" class="nav-btn tab-active whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Materi Lengkap</span>
+                    </button>
+                    <button id="nav-infografis" onclick="switchTab('infografis')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-chart-area"></i>
+                        <span>Infografis</span>
+                    </button>
+                    <button id="nav-video" onclick="switchTab('video')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-youtube text-rose-500"></i>
+                        <span>Video Interaktif</span>
+                    </button>
+                    <button id="nav-simulasi" onclick="switchTab('simulasi')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-atom text-cyan-600"></i>
+                        <span>Lab Simulasi</span>
+                    </button>
+                    <button id="nav-kuis" onclick="switchTab('kuis')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-emerald-600"></i>
+                        <span>Kuis (20 Soal)</span>
+                    </button>
+                    <button id="nav-qrcode" onclick="switchTab('qrcode')" class="nav-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-qrcode text-indigo-600"></i>
+                        <span>Barcode Web</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner (Compact & Informative) -->
+    <section class="bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-semibold">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Fisika Fase F / Kelas XI SMA & Persiapan UTBK</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        Eksplorasi Hukum <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-300">Gas Ideal</span> & Teori Kinetik Gas
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Pelajari perilaku mikroskopik dan makroskopik gas melalui materi terstruktur, infografis proses termodinamika, video pembelajaran YouTube, laboratorium simulasi partikel real-time, serta evaluasi 20 soal interaktif.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchTab('simulasi')" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-cyan-500/25 flex items-center gap-2">
+                            <i class="fa-solid fa-play"></i> Buka Lab Simulasi Gas
+                        </button>
+                        <button onclick="switchTab('kuis')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-pen-to-square"></i> Mulai Kuis 20 Soal
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 hidden lg:block">
+                    <div class="bg-slate-800/70 backdrop-blur border border-slate-700 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center justify-between text-xs text-slate-400 border-b border-slate-700 pb-2">
+                            <span>PERSAMAAN KEADAAN UTAMA</span>
+                            <span class="text-cyan-400 font-mono">SI UNITS</span>
+                        </div>
+                        <div class="text-center py-2">
+                            <div class="text-2xl font-mono font-bold text-white tracking-wider">P · V = n · R · T</div>
+                            <div class="text-sm font-mono text-cyan-300 mt-1">P · V = N · k · T</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs text-slate-300 pt-1">
+                            <div class="bg-slate-900/80 p-2 rounded-lg">
+                                <span class="text-slate-400 block">Konstanta Gas (R)</span>
+                                <span class="font-mono font-semibold text-amber-300">8,314 J/mol·K</span>
+                            </div>
+                            <div class="bg-slate-900/80 p-2 rounded-lg">
+                                <span class="text-slate-400 block">Boltzmann (k)</span>
+                                <span class="font-mono font-semibold text-emerald-300">1,38×10⁻²³ J/K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: MATERI LENGKAP GAS IDEAL                                       -->
+        <!-- ===================================================================== -->
+        <div id="section-materi" class="tab-section space-y-8">
+            <!-- Sub-navigasi cepat materi -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500"><i class="fa-solid fa-bookmark text-sky-600 mr-1.5"></i> Daftar Pokok Bahasan:</span>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                    <a href="#bab1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-700 transition">1. Konsep & Sifat Gas Ideal</a>
+                    <a href="#bab2" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-700 transition">2. Hukum-Hukum Gas</a>
+                    <a href="#bab3" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-700 transition">3. Persamaan Umum Gas Ideal</a>
+                    <a href="#bab4" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-700 transition">4. Teori Kinetik & Ekipartisi</a>
+                </div>
+            </div>
+
+            <!-- BAB 1: Pengertian & Sifat Gas Ideal -->
+            <article id="bab1" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-sky-500 text-slate-950 font-bold flex items-center justify-center">01</span>
+                    <h3 class="text-lg sm:text-xl font-bold">Pengertian dan Sifat-Sifat Gas Ideal</h3>
+                </div>
+                <div class="p-6 space-y-5">
+                    <p class="text-slate-700 leading-relaxed">
+                        <strong>Gas ideal</strong> adalah model gas teoretis yang tersusun atas partikel-partikel (atom atau molekul) yang bergerak secara acak dan memenuhi hukum-hukum gas pada seluruh rentang suhu dan tekanan. Meskipun di alam tidak ada gas yang benar-benar ideal secara sempurna, gas nyata (seperti O₂, N₂, He) akan mendekati sifat gas ideal pada kondisi <strong>tekanan rendah</strong> dan <strong>suhu tinggi</strong>.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="w-9 h-9 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center font-bold"><i class="fa-solid fa-braille"></i></div>
+                            <h4 class="font-bold text-slate-900 text-sm">1. Jumlah Partikel Sangat Banyak</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Terdiri dari partikel-partikel dalam jumlah sangat besar yang tersebar merata di seluruh ruang wadah.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="w-9 h-9 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center font-bold"><i class="fa-solid fa-minimize"></i></div>
+                            <h4 class="font-bold text-slate-900 text-sm">2. Ukuran Partikel Diabaikan</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Volume total partikel gas jauh lebih kecil dibandingkan volume wadah yang ditempatinya sehingga dianggap titik massa.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold"><i class="fa-solid fa-ban"></i></div>
+                            <h4 class="font-bold text-slate-900 text-sm">3. Tidak Ada Gaya Tarik-Menarik</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Tidak ada gaya interaksi antarpartikel (gaya Van der Waals diabaikan), kecuali saat terjadi tumbukan.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold"><i class="fa-solid fa-burst"></i></div>
+                            <h4 class="font-bold text-slate-900 text-sm">4. Tumbukan Lenting Sempurna</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Tumbukan antarpartikel maupun dengan dinding wadah bersifat elastis sempurna (tidak ada energi kinetik yang hilang).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold"><i class="fa-solid fa-arrows-up-down-left-right"></i></div>
+                            <h4 class="font-bold text-slate-900 text-sm">5. Gerak Acak & Hukum Newton</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Partikel bergerak lurus beraturan ke segala arah secara acak dan tunduk pada hukum-hukum gerak Newton.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold"><i class="fa-solid fa-stopwatch"></i></div>
+                            <h4 class="font-bold text-slate-900 text-sm">6. Durasi Tumbukan Singkat</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Selang waktu berlangsungnya tumbukan sangat singkat dibandingkan waktu tempuh partikel di antara dua tumbukan.</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAB 2: Hukum-Hukum Dasar Gas Ideal -->
+            <article id="bab2" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-cyan-500 text-slate-950 font-bold flex items-center justify-center">02</span>
+                    <h3 class="text-lg sm:text-xl font-bold">Hukum-Hukum Gas Ideal</h3>
+                </div>
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Hukum Boyle -->
+                    <div class="rounded-xl border border-slate-200 p-5 hover:border-sky-400 transition space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 text-xs font-bold">ISOTERMAL (T Tetap)</span>
+                            <span class="text-xs text-slate-400 font-mono">Robert Boyle (1662)</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900">A. Hukum Boyle</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            "Pada suhu tetap, tekanan gas di dalam ruang tertutup berbanding terbalik dengan volumenya."
+                        </p>
+                        <div class="math-box p-3.5 rounded-lg text-center">
+                            <div class="text-base font-bold text-slate-900">P · V = konstan</div>
+                            <div class="text-sm font-semibold text-sky-700 mt-1">P₁ · V₁ = P₂ · V₂</div>
+                        </div>
+                    </div>
+
+                    <!-- Hukum Charles -->
+                    <div class="rounded-xl border border-slate-200 p-5 hover:border-emerald-400 transition space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">ISOBARIK (P Tetap)</span>
+                            <span class="text-xs text-slate-400 font-mono">Jacques Charles (1787)</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900">B. Hukum Charles</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            "Pada tekanan tetap, volume gas bermassa tertentu berbanding lurus dengan suhu mutlaknya (Kelvin)."
+                        </p>
+                        <div class="math-box p-3.5 rounded-lg text-center" style="border-left-color: #10b981;">
+                            <div class="text-base font-bold text-slate-900">V / T = konstan</div>
+                            <div class="text-sm font-semibold text-emerald-700 mt-1">V₁ / T₁ = V₂ / T₂</div>
+                        </div>
+                    </div>
+
+                    <!-- Hukum Gay-Lussac -->
+                    <div class="rounded-xl border border-slate-200 p-5 hover:border-amber-400 transition space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">ISOKHORIK (V Tetap)</span>
+                            <span class="text-xs text-slate-400 font-mono">Joseph Gay-Lussac (1802)</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900">C. Hukum Gay-Lussac</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            "Pada volume tetap, tekanan gas di dalam ruang tertutup berbanding lurus dengan suhu mutlaknya (Kelvin)."
+                        </p>
+                        <div class="math-box p-3.5 rounded-lg text-center" style="border-left-color: #f59e0b;">
+                            <div class="text-base font-bold text-slate-900">P / T = konstan</div>
+                            <div class="text-sm font-semibold text-amber-700 mt-1">P₁ / T₁ = P₂ / T₂</div>
+                        </div>
+                    </div>
+
+                    <!-- Hukum Boyle-Gay Lussac -->
+                    <div class="rounded-xl border border-slate-200 p-5 hover:border-indigo-400 transition space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold">MASSA / MOL TETAP (n Tetap)</span>
+                            <span class="text-xs text-slate-400 font-mono">Gabungan Hukum Gas</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900">D. Hukum Boyle – Gay Lussac</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            "Untuk sejumlah gas bermassa tetap yang mengalami perubahan keadaan, hasil kali tekanan dan volume dibagi suhu mutlak selalu konstan."
+                        </p>
+                        <div class="math-box p-3.5 rounded-lg text-center" style="border-left-color: #6366f1;">
+                            <div class="text-base font-bold text-slate-900">(P · V) / T = konstan</div>
+                            <div class="text-sm font-semibold text-indigo-700 mt-1">(P₁ · V₁) / T₁ = (P₂ · V₂) / T₂</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAB 3: Persamaan Umum Gas Ideal -->
+            <article id="bab3" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 font-bold flex items-center justify-center">03</span>
+                    <h3 class="text-lg sm:text-xl font-bold">Persamaan Umum Gas Ideal & Konstanta</h3>
+                </div>
+                <div class="p-6 space-y-6">
+                    <p class="text-slate-700 leading-relaxed">
+                        Jika jumlah mol atau jumlah partikel gas ikut berubah, hukum gabungan gas diperluas menjadi <strong>Persamaan Keadaan Gas Ideal</strong> yang dapat dinyatakan secara makroskopik (berbasis mol) maupun mikroskopik (berbasis jumlah partikel):
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-gradient-to-br from-sky-900 to-slate-900 text-white rounded-2xl p-6 shadow-md">
+                            <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Pendekatan Makroskopik (Mol)</span>
+                            <div class="text-3xl font-mono font-extrabold my-3 tracking-wide text-center py-3 bg-white/10 rounded-xl border border-white/15">
+                                P · V = n · R · T
+                            </div>
+                            <p class="text-xs text-slate-300">Digunakan ketika diketahui jumlah mol (<strong>n = m / Mr</strong>) atau massa dan massa molekul relatif gas.</p>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-indigo-950 to-slate-900 text-white rounded-2xl p-6 shadow-md">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Pendekatan Mikroskopik (Partikel)</span>
+                            <div class="text-3xl font-mono font-extrabold my-3 tracking-wide text-center py-3 bg-white/10 rounded-xl border border-white/15">
+                                P · V = N · k · T
+                            </div>
+                            <p class="text-xs text-slate-300">Digunakan ketika diketahui jumlah partikel/molekul gas (<strong>N = n · N<sub>A</sub></strong>).</p>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Keterangan Variabel & Konstanta -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                                <tr>
+                                    <th class="py-3 px-4">Simbol</th>
+                                    <th class="py-3 px-4">Besaran / Konstanta</th>
+                                    <th class="py-3 px-4">Satuan Internasional (SI) & Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono font-bold text-sky-700">P</td>
+                                    <td class="py-2.5 px-4">Tekanan Gas</td>
+                                    <td class="py-2.5 px-4">Pascal (Pa atau N/m²). Catatan: 1 atm = 1,013 × 10⁵ Pa</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono font-bold text-sky-700">V</td>
+                                    <td class="py-2.5 px-4">Volume Gas</td>
+                                    <td class="py-2.5 px-4">Meter kubik (m³). Catatan: 1 Liter = 1 dm³ = 10⁻³ m³</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono font-bold text-sky-700">T</td>
+                                    <td class="py-2.5 px-4">Suhu Mutlak</td>
+                                    <td class="py-2.5 px-4">Kelvin (K). Konversi: T(K) = t(°C) + 273</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono font-bold text-sky-700">n</td>
+                                    <td class="py-2.5 px-4">Jumlah Mol Gas</td>
+                                    <td class="py-2.5 px-4">mol (n = m / Mr = N / N<sub>A</sub>)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-4 font-mono font-bold text-sky-700">N</td>
+                                    <td class="py-2.5 px-4">Jumlah Partikel Gas</td>
+                                    <td class="py-2.5 px-4">partikel / molekul</td>
+                                </tr>
+                                <tr class="bg-amber-50/60">
+                                    <td class="py-2.5 px-4 font-mono font-bold text-amber-700">R</td>
+                                    <td class="py-2.5 px-4 font-semibold">Konstanta Umum Gas</td>
+                                    <td class="py-2.5 px-4 font-mono font-semibold">8,314 J/(mol·K) atau 0,082 L·atm/(mol·K)</td>
+                                </tr>
+                                <tr class="bg-amber-50/60">
+                                    <td class="py-2.5 px-4 font-mono font-bold text-amber-700">k</td>
+                                    <td class="py-2.5 px-4 font-semibold">Konstanta Boltzmann</td>
+                                    <td class="py-2.5 px-4 font-mono font-semibold">1,38 × 10⁻²³ J/K (k = R / N<sub>A</sub>)</td>
+                                </tr>
+                                <tr class="bg-amber-50/60">
+                                    <td class="py-2.5 px-4 font-mono font-bold text-amber-700">N<sub>A</sub></td>
+                                    <td class="py-2.5 px-4 font-semibold">Bilangan Avogadro</td>
+                                    <td class="py-2.5 px-4 font-mono font-semibold">6,02 × 10²³ partikel/mol</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Rumus Massa Jenis Gas -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Hubungan Tekanan dengan Massa Jenis Gas (ρ):</h4>
+                            <p class="text-xs text-slate-600 mt-1">Dengan mensubstitusikan <em>n = m / Mr</em> dan <em>ρ = m / V</em> ke dalam <em>PV = nRT</em>, diperoleh persamaan massa jenis gas:</p>
+                        </div>
+                        <div class="math-box px-5 py-3 rounded-xl font-bold text-sky-900 whitespace-nowrap">
+                            ρ = (P · Mr) / (R · T)
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BAB 4: Teori Kinetik Gas & Prinsip Ekipartisi Energi -->
+            <article id="bab4" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-950 font-bold flex items-center justify-center">04</span>
+                    <h3 class="text-lg sm:text-xl font-bold">Teori Kinetik Gas & Prinsip Ekipartisi Energi</h3>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Tekanan Gas Ideal -->
+                        <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                            <span class="text-xs font-bold text-sky-600 uppercase">1. Tekanan Kinetik Gas</span>
+                            <p class="text-xs text-slate-600 leading-relaxed">Tekanan gas ditimbulkan oleh tumbukan partikel-partikel gas pada dinding wadah secara terus-menerus.</p>
+                            <div class="math-box p-3 rounded-lg text-center font-bold text-slate-900 text-sm">
+                                P = (1/3) · (N · m₀ · v²) / V<br>
+                                <span class="text-sky-700 text-xs">P = (2/3) · (N / V) · E<sub>k</sub></span>
+                            </div>
+                        </div>
+
+                        <!-- Energi Kinetik Rata-rata -->
+                        <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                            <span class="text-xs font-bold text-emerald-600 uppercase">2. Energi Kinetik Rata-Rata</span>
+                            <p class="text-xs text-slate-600 leading-relaxed">Energi kinetik translasi rata-rata molekul gas hanya bergantung pada suhu mutlaknya (T).</p>
+                            <div class="math-box p-3 rounded-lg text-center font-bold text-slate-900 text-sm" style="border-left-color: #10b981;">
+                                E<sub>k</sub> = (3/2) · k · T<br>
+                                <span class="text-emerald-700 text-xs">E<sub>k total</sub> = (3/2) · n · R · T</span>
+                            </div>
+                        </div>
+
+                        <!-- Kecepatan Efektif (v_rms) -->
+                        <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                            <span class="text-xs font-bold text-rose-600 uppercase">3. Kecepatan Efektif (v<sub>rms</sub>)</span>
+                            <p class="text-xs text-slate-600 leading-relaxed">Akar dari rata-rata kuadrat kecepatan molekul gas (<em>Root Mean Square Speed</em>).</p>
+                            <div class="math-box p-3 rounded-lg text-center font-bold text-slate-900 text-sm" style="border-left-color: #e11d48;">
+                                v<sub>rms</sub> = √(3kT / m₀) = √(3RT / Mr)<br>
+                                <span class="text-rose-700 text-xs">v<sub>rms</sub> = √(3P / ρ)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prinsip Ekipartisi Energi -->
+                    <div class="border-t border-slate-200 pt-5 space-y-4">
+                        <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-indigo-600"></i>
+                            Prinsip Ekipartisi Energi & Derajat Kebebasan (f)
+                        </h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Menurut <strong>Teorema Ekipartisi Energi</strong>, setiap derajat kebebasan (<em>f</em>) gerak molekul gas memberikan kontribusi energi rata-rata sebesar <strong>½ kT</strong> per molekul (atau <strong>½ RT</strong> per mol). Energi dalam total gas ideal dirumuskan sebagai <strong>U = (f/2) N k T = (f/2) n R T</strong>.
+                        </p>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-slate-900 text-white">
+                                    <tr>
+                                        <th class="py-3 px-4">Jenis Gas</th>
+                                        <th class="py-3 px-4">Kondisi Suhu</th>
+                                        <th class="py-3 px-4">Derajat Kebebasan (f)</th>
+                                        <th class="py-3 px-4">Energi Kinetik (E<sub>k</sub>)</th>
+                                        <th class="py-3 px-4">Energi Dalam (U)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr>
+                                        <td class="py-3 px-4 font-bold text-slate-900">Monoatomik (He, Ne, Ar)</td>
+                                        <td class="py-3 px-4">Semua suhu</td>
+                                        <td class="py-3 px-4 font-mono">f = 3 (3 translasi)</td>
+                                        <td class="py-3 px-4 font-mono text-sky-700 font-semibold">(3/2) kT</td>
+                                        <td class="py-3 px-4 font-mono text-slate-900 font-semibold">(3/2) nRT</td>
+                                    </tr>
+                                    <tr class="bg-slate-50">
+                                        <td class="py-3 px-4 font-bold text-slate-900">Diatomik (H₂, O₂, N₂)</td>
+                                        <td class="py-3 px-4">Suhu Rendah (± 250 K)</td>
+                                        <td class="py-3 px-4 font-mono">f = 3 (3 translasi)</td>
+                                        <td class="py-3 px-4 font-mono text-sky-700 font-semibold">(3/2) kT</td>
+                                        <td class="py-3 px-4 font-mono text-slate-900 font-semibold">(3/2) nRT</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-bold text-slate-900">Diatomik (H₂, O₂, N₂)</td>
+                                        <td class="py-3 px-4">Suhu Sedang (± 500 K)</td>
+                                        <td class="py-3 px-4 font-mono">f = 5 (3 trans + 2 rotasi)</td>
+                                        <td class="py-3 px-4 font-mono text-emerald-700 font-semibold">(5/2) kT</td>
+                                        <td class="py-3 px-4 font-mono text-slate-900 font-semibold">(5/2) nRT</td>
+                                    </tr>
+                                    <tr class="bg-slate-50">
+                                        <td class="py-3 px-4 font-bold text-slate-900">Diatomik (H₂, O₂, N₂)</td>
+                                        <td class="py-3 px-4">Suhu Tinggi (≥ 1000 K)</td>
+                                        <td class="py-3 px-4 font-mono">f = 7 (3 trans + 2 rot + 2 vib)</td>
+                                        <td class="py-3 px-4 font-mono text-rose-700 font-semibold">(7/2) kT</td>
+                                        <td class="py-3 px-4 font-mono text-slate-900 font-semibold">(7/2) nRT</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: INFOGRAFIS INTERAKTIF PROSES TERMODINAMIKA GAS                  -->
+        <!-- ===================================================================== -->
+        <div id="section-infografis" class="tab-section hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-600">Infografis Visual Interaktif</span>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mt-1">4 Proses Termodinamika Gas Ideal</h3>
+                        <p class="text-sm text-slate-600 mt-1">Klik salah satu kartu proses di bawah untuk membandingkan kurva grafik P–V, kondisi besaran fisika, dan rumus usaha gas (W).</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold">
+                            <i class="fa-solid fa-info-circle mr-1"></i> Luas di bawah kurva P–V = Usaha (W)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Interactive Selector Buttons -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 my-6">
+                    <button onclick="selectProcess('isotermal')" id="proc-btn-isotermal" class="proc-btn p-4 rounded-xl border-2 border-sky-500 bg-sky-50 text-left transition shadow-sm">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-sky-700 uppercase">Proses 1</span>
+                            <i class="fa-solid fa-temperature-half text-sky-600"></i>
+                        </div>
+                        <div class="font-extrabold text-slate-900 text-base">Isotermal</div>
+                        <div class="text-xs text-slate-600 font-mono mt-0.5">Suhu Tetap (ΔT = 0)</div>
+                    </button>
+
+                    <button onclick="selectProcess('isobarik')" id="proc-btn-isobarik" class="proc-btn p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-emerald-400 text-left transition">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-emerald-700 uppercase">Proses 2</span>
+                            <i class="fa-solid fa-gauge-high text-emerald-600"></i>
+                        </div>
+                        <div class="font-extrabold text-slate-900 text-base">Isobarik</div>
+                        <div class="text-xs text-slate-600 font-mono mt-0.5">Tekanan Tetap (ΔP = 0)</div>
+                    </button>
+
+                    <button onclick="selectProcess('isokhorik')" id="proc-btn-isokhorik" class="proc-btn p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-amber-400 text-left transition">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-amber-700 uppercase">Proses 3</span>
+                            <i class="fa-solid fa-cube text-amber-600"></i>
+                        </div>
+                        <div class="font-extrabold text-slate-900 text-base">Isokhorik</div>
+                        <div class="text-xs text-slate-600 font-mono mt-0.5">Volume Tetap (ΔV = 0)</div>
+                    </button>
+
+                    <button onclick="selectProcess('adiabatik')" id="proc-btn-adiabatik" class="proc-btn p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-rose-400 text-left transition">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-rose-700 uppercase">Proses 4</span>
+                            <i class="fa-solid fa-shield-halved text-rose-600"></i>
+                        </div>
+                        <div class="font-extrabold text-slate-900 text-base">Adiabatik</div>
+                        <div class="text-xs text-slate-600 font-mono mt-0.5">Tanpa Kalor (Q = 0)</div>
+                    </button>
+                </div>
+
+                <!-- Dynamic Infographic Detail Panel -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                    <!-- SVG Diagram P-V -->
+                    <div class="lg:col-span-5 bg-white rounded-xl p-4 border border-slate-200 shadow-inner flex flex-col items-center">
+                        <span class="text-xs font-bold text-slate-500 uppercase mb-2">Diagram Grafik Tekanan (P) vs Volume (V)</span>
+                        <svg id="pv-svg" viewBox="0 0 320 250" class="w-full max-w-xs h-auto">
+                            <!-- Grid lines -->
+                            <line x1="45" y1="20" x2="45" y2="210" stroke="#334155" stroke-width="2.5" />
+                            <line x1="45" y1="210" x2="295" y2="210" stroke="#334155" stroke-width="2.5" />
+                            <!-- Axis Arrows -->
+                            <polygon points="45,14 40,24 50,24" fill="#334155" />
+                            <polygon points="301,210 291,205 291,215" fill="#334155" />
+                            <!-- Labels -->
+                            <text x="20" y="30" font-family="Inter" font-weight="bold" font-size="14" fill="#0f172a">P</text>
+                            <text x="285" y="232" font-family="Inter" font-weight="bold" font-size="14" fill="#0f172a">V</text>
+                            <text x="30" y="225" font-family="Inter" font-size="12" fill="#64748b">0</text>
+
+                            <!-- Dynamic Area & Curve Container -->
+                            <g id="svg-dynamic-content"></g>
+                        </svg>
+                        <div id="svg-caption" class="text-xs text-center text-slate-500 mt-2 font-medium">
+                            Kurva hiperbola landai menunjukkan T konstan.
+                        </div>
+                    </div>
+
+                    <!-- Explanation & Equations -->
+                    <div class="lg:col-span-7 space-y-4" id="process-detail-box">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Summary Comparison Poster Grid -->
+                <div class="mt-8">
+                    <h4 class="text-base font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-table-columns text-sky-600"></i> Matriks Ringkasan Visual 4 Proses Gas Ideal
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="rounded-xl bg-gradient-to-b from-sky-600 to-sky-800 text-white p-5 space-y-3 shadow">
+                            <div class="font-extrabold text-lg border-b border-sky-400/40 pb-2">1. ISOTERMAL</div>
+                            <ul class="text-xs space-y-2 text-sky-100">
+                                <li>• <strong>Besaran Tetap:</strong> Suhu (T)</li>
+                                <li>• <strong>Persamaan:</strong> P₁V₁ = P₂V₂</li>
+                                <li>• <strong>Energi Dalam:</strong> ΔU = 0</li>
+                                <li>• <strong>Usaha (W):</strong> nRT ln(V₂/V₁)</li>
+                                <li>• <strong>Hukum I Termo:</strong> Q = W</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-800 text-white p-5 space-y-3 shadow">
+                            <div class="font-extrabold text-lg border-b border-emerald-400/40 pb-2">2. ISOBARIK</div>
+                            <ul class="text-xs space-y-2 text-emerald-100">
+                                <li>• <strong>Besaran Tetap:</strong> Tekanan (P)</li>
+                                <li>• <strong>Persamaan:</strong> V₁/T₁ = V₂/T₂</li>
+                                <li>• <strong>Energi Dalam:</strong> ΔU = (f/2)nRΔT</li>
+                                <li>• <strong>Usaha (W):</strong> P · (V₂ - V₁)</li>
+                                <li>• <strong>Hukum I Termo:</strong> Q = ΔU + W</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-xl bg-gradient-to-b from-amber-500 to-amber-700 text-white p-5 space-y-3 shadow">
+                            <div class="font-extrabold text-lg border-b border-amber-300/40 pb-2">3. ISOKHORIK</div>
+                            <ul class="text-xs space-y-2 text-amber-50">
+                                <li>• <strong>Besaran Tetap:</strong> Volume (V)</li>
+                                <li>• <strong>Persamaan:</strong> P₁/T₁ = P₂/T₂</li>
+                                <li>• <strong>Energi Dalam:</strong> ΔU = (f/2)nRΔT</li>
+                                <li>• <strong>Usaha (W):</strong> W = 0 (ΔV = 0)</li>
+                                <li>• <strong>Hukum I Termo:</strong> Q = ΔU</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-xl bg-gradient-to-b from-rose-600 to-rose-800 text-white p-5 space-y-3 shadow">
+                            <div class="font-extrabold text-lg border-b border-rose-400/40 pb-2">4. ADIABATIK</div>
+                            <ul class="text-xs space-y-2 text-rose-100">
+                                <li>• <strong>Besaran Tetap:</strong> Kalor (Q = 0)</li>
+                                <li>• <strong>Persamaan:</strong> P₁V₁ᵞ = P₂V₂ᵞ</li>
+                                <li>• <strong>Energi Dalam:</strong> ΔU = -W</li>
+                                <li>• <strong>Usaha (W):</strong> (P₁V₁ - P₂V₂)/(γ-1)</li>
+                                <li>• <strong>Laplace (γ):</strong> Cp / Cv (&gt; 1)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: VIDEO PEMBELAJARAN & AKSES YOUTUBE                             -->
+        <!-- ===================================================================== -->
+        <div id="section-video" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600"><i class="fa-brands fa-youtube mr-1"></i> Multimedia Pembelajaran</span>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Video Pembelajaran Interaktif Gas Ideal</h3>
+                        <p class="text-sm text-slate-600 mt-1">Pilih topik video di bawah untuk memutar langsung atau membuka kanal edukasi fisika terkait di YouTube.</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=Teori+Kinetik+Gas+dan+Gas+Ideal+Fisika+SMA" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm transition shadow flex items-center gap-2 self-start">
+                        <i class="fa-brands fa-youtube text-lg"></i> Jelajahi Semua di YouTube
+                    </a>
+                </div>
+
+                <!-- Featured Video Player Area -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-8 space-y-3">
+                        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-300 shadow-md">
+                            <iframe id="youtube-player" class="w-full h-full"
+                                src="https://www.youtube.com/embed?listType=search&list=Teori+Kinetik+Gas+Ideal+Fisika+SMA"
+                                title="Pemutar Video Pembelajaran Fisika Gas Ideal"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h4 id="active-video-title" class="font-bold text-slate-900 text-base">Konsep Dasar Gas Ideal & Hukum Boyle-Charles-Gay Lussac</h4>
+                                <p id="active-video-desc" class="text-xs text-slate-600 mt-0.5">Penjelasan visual perilaku gas dalam ruang tertutup beserta penurunan persamaan PV = nRT.</p>
+                            </div>
+                            <a id="active-youtube-link" href="https://www.youtube.com/results?search_query=Hukum+Gas+Ideal+Boyle+Charles+Gay+Lussac+Fisika+SMA" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2 transition">
+                                <span>Buka di YouTube</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Playlist Cards -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">Daftar Materi Video (Klik untuk Memilih):</div>
+
+                        <div onclick="selectVideo(0)" id="vid-card-0" class="vid-card cursor-pointer p-3.5 rounded-xl border-2 border-sky-500 bg-sky-50/70 transition space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-600 text-white">BAB 1 • KONSEP</span>
+                                <span class="text-xs text-slate-500 font-mono"><i class="fa-brands fa-youtube text-rose-600"></i> YouTube</span>
+                            </div>
+                            <h5 class="font-bold text-slate-900 text-sm">Hukum Boyle, Charles & Gay-Lussac</h5>
+                            <p class="text-xs text-slate-600 line-clamp-2">Eksperimen dan penurunan hukum gas ideal pada suhu, tekanan, dan volume tetap.</p>
+                            <a href="https://www.youtube.com/results?search_query=Hukum+Gas+Ideal+Boyle+Charles+Gay+Lussac+Fisika+SMA" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:underline pt-1">
+                                Buka Pencarian YouTube <i class="fa-solid fa-external-link-alt text-[10px]"></i>
+                            </a>
+                        </div>
+
+                        <div onclick="selectVideo(1)" id="vid-card-1" class="vid-card cursor-pointer p-3.5 rounded-xl border border-slate-200 bg-white hover:border-sky-400 transition space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">BAB 2 • PERSAMAAN</span>
+                                <span class="text-xs text-slate-500 font-mono"><i class="fa-brands fa-youtube text-rose-600"></i> YouTube</span>
+                            </div>
+                            <h5 class="font-bold text-slate-900 text-sm">Persamaan Umum Gas Ideal (PV = nRT)</h5>
+                            <p class="text-xs text-slate-600 line-clamp-2">Penerapan rumus PV = nRT dan PV = NkT dalam menyelesaikan soal-soal Fisika SMA.</p>
+                            <a href="https://www.youtube.com/results?search_query=Persamaan+Umum+Gas+Ideal+PV%3DnRT+Fisika+SMA" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:underline pt-1">
+                                Buka Pencarian YouTube <i class="fa-solid fa-external-link-alt text-[10px]"></i>
+                            </a>
+                        </div>
+
+                        <div onclick="selectVideo(2)" id="vid-card-2" class="vid-card cursor-pointer p-3.5 rounded-xl border border-slate-200 bg-white hover:border-sky-400 transition space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-600 text-white">BAB 3 • KINETIK</span>
+                                <span class="text-xs text-slate-500 font-mono"><i class="fa-brands fa-youtube text-rose-600"></i> YouTube</span>
+                            </div>
+                            <h5 class="font-bold text-slate-900 text-sm">Tekanan, Energi Kinetik & Kecepatan RMS</h5>
+                            <p class="text-xs text-slate-600 line-clamp-2">Memahami hubungan suhu mutlak dengan energi kinetik rata-rata dan kelajuan efektif molekul.</p>
+                            <a href="https://www.youtube.com/results?search_query=Energi+Kinetik+dan+Kecepatan+Efektif+Gas+Ideal+Fisika" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:underline pt-1">
+                                Buka Pencarian YouTube <i class="fa-solid fa-external-link-alt text-[10px]"></i>
+                            </a>
+                        </div>
+
+                        <div onclick="selectVideo(3)" id="vid-card-3" class="vid-card cursor-pointer p-3.5 rounded-xl border border-slate-200 bg-white hover:border-sky-400 transition space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-600 text-white">BAB 4 • EKIPARTISI</span>
+                                <span class="text-xs text-slate-500 font-mono"><i class="fa-brands fa-youtube text-rose-600"></i> YouTube</span>
+                            </div>
+                            <h5 class="font-bold text-slate-900 text-sm">Prinsip Ekipartisi & Energi Dalam Gas</h5>
+                            <p class="text-xs text-slate-600 line-clamp-2">Derajat kebebasan gas monoatomik, diatomik, serta pembahasan soal UTBK Teori Kinetik Gas.</p>
+                            <a href="https://www.youtube.com/results?search_query=Prinsip+Ekipartisi+Energi+dan+Energi+Dalam+Gas+Ideal" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:underline pt-1">
+                                Buka Pencarian YouTube <i class="fa-solid fa-external-link-alt text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: LAB SIMULASI INTERAKTIF (SEPERTI PHET SIMULATION)              -->
+        <!-- ===================================================================== -->
+        <div id="section-simulasi" class="tab-section hidden space-y-6">
+            <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-slate-800 space-y-6">
+                <!-- Lab Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-bold">VIRTUAL LAB INTERAKTIF</span>
+                            <span class="text-xs text-slate-400 font-mono">Model Tumbukan Elastis 2D</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold mt-1">Simulasi Sifat Gas Ideal (Gas Properties Lab)</h3>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="toggleSimPause()" id="btn-sim-pause" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-pause text-amber-400"></i> <span>Jeda Simulasi</span>
+                        </button>
+                        <button onclick="resetSimulation()" class="px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-rotate-right"></i> <span>Reset Lab</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Simulation Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                    <!-- Left & Center: Canvas Chamber + Stove/Ice + Pump -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <!-- Real-time Digital Telemetry Gauges -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <!-- Pressure Gauge -->
+                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 relative overflow-hidden">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>TEKANAN (P)</span>
+                                    <i class="fa-solid fa-gauge-high text-cyan-400"></i>
+                                </div>
+                                <div class="mt-1 flex items-baseline gap-1.5">
+                                    <span id="gauge-pressure" class="text-2xl font-mono font-extrabold text-cyan-400">1.00</span>
+                                    <span class="text-xs font-mono text-slate-400">atm</span>
+                                </div>
+                                <div id="gauge-pressure-kpa" class="text-[11px] font-mono text-slate-500 mt-0.5">101.3 kPa</div>
+                            </div>
+
+                            <!-- Temperature Gauge -->
+                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>SUHU (T)</span>
+                                    <i class="fa-solid fa-temperature-three-quarters text-amber-400"></i>
+                                </div>
+                                <div class="mt-1 flex items-baseline gap-1.5">
+                                    <span id="gauge-temp" class="text-2xl font-mono font-extrabold text-amber-400">300</span>
+                                    <span class="text-xs font-mono text-slate-400">K</span>
+                                </div>
+                                <div id="gauge-temp-c" class="text-[11px] font-mono text-slate-500 mt-0.5">27 °C</div>
+                            </div>
+
+                            <!-- Volume Gauge -->
+                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>VOLUME (V)</span>
+                                    <i class="fa-solid fa-cube text-emerald-400"></i>
+                                </div>
+                                <div class="mt-1 flex items-baseline gap-1.5">
+                                    <span id="gauge-volume" class="text-2xl font-mono font-extrabold text-emerald-400">24.6</span>
+                                    <span class="text-xs font-mono text-slate-400">L</span>
+                                </div>
+                                <div class="text-[11px] font-mono text-slate-500 mt-0.5">Wadah Tertutup</div>
+                            </div>
+
+                            <!-- Ek Average Gauge -->
+                            <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5">
+                                <div class="flex items-center justify-between text-xs text-slate-400">
+                                    <span>ENERGI KINETIK</span>
+                                    <i class="fa-solid fa-bolt text-purple-400"></i>
+                                </div>
+                                <div class="mt-1 flex items-baseline gap-1.5">
+                                    <span id="gauge-ek" class="text-xl font-mono font-extrabold text-purple-400">6.21</span>
+                                    <span class="text-[11px] font-mono text-slate-400">×10⁻²¹ J</span>
+                                </div>
+                                <div id="gauge-vrms" class="text-[11px] font-mono text-slate-500 mt-0.5">v_rms: 515 m/s</div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Chamber Canvas Wrapper -->
+                        <div class="relative bg-slate-950 rounded-2xl border-2 border-slate-700 p-2 shadow-inner">
+                            <div class="w-full h-[320px] sm:h-[370px] relative" id="canvas-container">
+                                <canvas id="gasCanvas" class="w-full h-full rounded-xl block"></canvas>
+                            </div>
+
+                            <!-- Visual Thermal Control Bar (Stove / Ice) & Pump -->
+                            <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                                <!-- Heat / Cool Buttons -->
+                                <div class="flex items-center justify-center gap-2">
+                                    <button onmousedown="adjustTemp(-25)" onclick="adjustTemp(-15)" class="flex-1 py-2.5 px-3 rounded-xl bg-sky-600/20 hover:bg-sky-600/40 border border-sky-500/40 text-sky-300 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                                        <i class="fa-solid fa-snowflake text-cyan-300"></i> Dinginkan (-T)
+                                    </button>
+                                    <button onmousedown="adjustTemp(25)" onclick="adjustTemp(15)" class="flex-1 py-2.5 px-3 rounded-xl bg-orange-600/20 hover:bg-orange-600/40 border border-orange-500/40 text-orange-300 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                                        <i class="fa-solid fa-fire text-orange-400 animate-flame"></i> Panaskan (+T)
+                                    </button>
+                                </div>
+
+                                <!-- Pump Particles -->
+                                <div class="flex items-center justify-center gap-2">
+                                    <button onclick="pumpParticles(15)" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow">
+                                        <i class="fa-solid fa-syringe"></i> Pompa Gas (+15)
+                                    </button>
+                                    <button onclick="pumpParticles(-15)" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-xs transition active:scale-95" title="Kurangi Partikel">
+                                        -15
+                                    </button>
+                                </div>
+
+                                <!-- Particle Legend -->
+                                <div class="flex items-center justify-center gap-3 text-[11px] text-slate-400 bg-slate-950/60 rounded-xl px-3 py-2">
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span> Ringan (He)</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Berat (O₂)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: PhET-style Variable Lock & Sliders -->
+                    <div class="lg:col-span-4 bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-5">
+                        <!-- Mode Kunci Variabel -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">
+                                    <i class="fa-solid fa-lock mr-1"></i> Kunci Variabel (Mode Proses)
+                                </label>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2 text-xs">
+                                <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-800 bg-slate-900/70 cursor-pointer hover:border-slate-700">
+                                    <input type="radio" name="simMode" value="free" checked onchange="setSimMode('free')" class="accent-cyan-400 w-4 h-4">
+                                    <div>
+                                        <div class="font-bold text-white">Tidak Ada (Bebas)</div>
+                                        <div class="text-[11px] text-slate-400">Ubah V, T, atau N secara bebas; P menyesuaikan</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-800 bg-slate-900/70 cursor-pointer hover:border-slate-700">
+                                    <input type="radio" name="simMode" value="isochoric" onchange="setSimMode('isochoric')" class="accent-amber-400 w-4 h-4">
+                                    <div>
+                                        <div class="font-bold text-amber-300">Volume Konstan (Isokhorik)</div>
+                                        <div class="text-[11px] text-slate-400">Dinding wadah terkunci (P ∝ T)</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-800 bg-slate-900/70 cursor-pointer hover:border-slate-700">
+                                    <input type="radio" name="simMode" value="isobaric" onchange="setSimMode('isobaric')" class="accent-emerald-400 w-4 h-4">
+                                    <div>
+                                        <div class="font-bold text-emerald-300">Tekanan Konstan (Isobarik)</div>
+                                        <div class="text-[11px] text-slate-400">Piston bergerak otomatis menjaga P tetap (V ∝ T)</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-800 bg-slate-900/70 cursor-pointer hover:border-slate-700">
+                                    <input type="radio" name="simMode" value="isothermal" onchange="setSimMode('isothermal')" class="accent-sky-400 w-4 h-4">
+                                    <div>
+                                        <div class="font-bold text-sky-300">Suhu Konstan (Isotermal)</div>
+                                        <div class="text-[11px] text-slate-400">Suhu terkunci tetap (P · V = konstan)</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Sliders -->
+                        <div class="space-y-4 pt-2 border-t border-slate-800">
+                            <!-- Slider Suhu -->
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs">
+                                    <span class="font-semibold text-slate-300">Suhu Mutlak (T)</span>
+                                    <span id="label-slider-t" class="font-mono font-bold text-amber-400">300 K</span>
+                                </div>
+                                <input type="range" id="slider-temp" min="100" max="1000" step="10" value="300" oninput="onTempSlider(this.value)" class="w-full accent-amber-400 cursor-pointer">
+                                <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                                    <span>100 K</span><span>500 K</span><span>1000 K</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider Volume -->
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs">
+                                    <span class="font-semibold text-slate-300">Volume Wadah (V)</span>
+                                    <span id="label-slider-v" class="font-mono font-bold text-emerald-400">24.6 L</span>
+                                </div>
+                                <input type="range" id="slider-vol" min="10" max="50" step="0.5" value="24.6" oninput="onVolSlider(this.value)" class="w-full accent-emerald-400 cursor-pointer">
+                                <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                                    <span>10 L (Kecil)</span><span>30 L</span><span>50 L (Besar)</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider Jumlah Partikel -->
+                            <div class="space-y-1.5">
+                                <div class="flex justify-between text-xs">
+                                    <span class="font-semibold text-slate-300">Jumlah Partikel (N) / Mol</span>
+                                    <span id="label-slider-n" class="font-mono font-bold text-cyan-400">60 partikel (1.0 mol)</span>
+                                </div>
+                                <input type="range" id="slider-num" min="10" max="150" step="5" value="60" oninput="onNumSlider(this.value)" class="w-full accent-cyan-400 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Live Formula Verification Box -->
+                        <div class="bg-slate-900 rounded-xl p-3.5 border border-slate-800 text-xs space-y-1">
+                            <div class="text-slate-400 font-semibold">Verifikasi Hukum Gas Ideal:</div>
+                            <div id="sim-status-note" class="text-cyan-300 font-mono text-[11px] leading-relaxed">
+                                Mode Bebas: Geser slider suhu, volume, atau pompa partikel untuk mengamati tumbukan dinding.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5: KUIS INTERAKTIF 20 SOAL & PEMBAHASAN                           -->
+        <!-- ===================================================================== -->
+        <div id="section-kuis" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <!-- Quiz Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600"><i class="fa-solid fa-award mr-1"></i> Evaluasi Kompetensi Fisika</span>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Kuis Interaktif Gas Ideal (20 Soal)</h3>
+                        <p class="text-sm text-slate-600 mt-1">Jawab seluruh 20 soal pilihan ganda berikut. Setelah selesai, klik tombol <strong>Selesai & Lihat Nilai</strong> untuk melihat skor dan pembahasan lengkap.</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-100 px-4 py-2.5 rounded-xl border border-slate-200">
+                        <div class="text-xs text-slate-500">Terjawab:</div>
+                        <div id="quiz-progress-text" class="font-mono font-extrabold text-lg text-sky-700">0 / 20</div>
+                    </div>
+                </div>
+
+                <!-- Result Banner (Hidden until submitted) -->
+                <div id="quiz-result-banner" class="hidden my-6 rounded-2xl bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white p-6 shadow-lg border border-sky-800">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-4 text-center md:border-r border-slate-700 pb-4 md:pb-0">
+                            <div class="text-xs uppercase tracking-wider text-cyan-300 font-bold">Skor Akhir Anda</div>
+                            <div id="quiz-final-score" class="text-5xl font-extrabold text-white my-2 font-mono">0</div>
+                            <div id="quiz-grade-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Predikat</div>
+                        </div>
+                        <div class="md:col-span-8 space-y-3">
+                            <h4 class="text-lg font-bold">Ringkasan Hasil Evaluasi</h4>
+                            <div class="grid grid-cols-3 gap-3 text-center">
+                                <div class="bg-white/10 rounded-xl p-3">
+                                    <div class="text-xs text-slate-300">Benar</div>
+                                    <div id="quiz-correct-count" class="text-xl font-bold text-emerald-400 font-mono">0</div>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-3">
+                                    <div class="text-xs text-slate-300">Salah</div>
+                                    <div id="quiz-wrong-count" class="text-xl font-bold text-rose-400 font-mono">0</div>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-3">
+                                    <div class="text-xs text-slate-300">Kosong</div>
+                                    <div id="quiz-empty-count" class="text-xl font-bold text-amber-300 font-mono">0</div>
+                                </div>
+                            </div>
+                            <div class="pt-2 flex flex-wrap gap-3">
+                                <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Kuis
+                                </button>
+                                <span class="text-xs text-slate-300 self-center">Gulir ke bawah atau klik nomor soal untuk membaca pembahasan langkah demi langkah.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Navigation Grid & Active Question Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                    <!-- Question Number Navigator (1-20) -->
+                    <div class="lg:col-span-4 order-2 lg:order-1">
+                        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 sticky top-24 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Navigasi Nomor Soal</span>
+                                <span class="text-[11px] text-slate-500">1 – 20</span>
+                            </div>
+                            <div id="quiz-nav-grid" class="grid grid-cols-5 gap-2">
+                                <!-- 20 Buttons generated by JS -->
+                            </div>
+                            <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 pt-2 border-t border-slate-200">
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> Belum</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-sky-600 inline-block"></span> Dijawab</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Benar</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-600 inline-block"></span> Salah</span>
+                            </div>
+                            <button id="btn-submit-quiz" onclick="submitQuiz()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i> Selesai & Lihat Nilai
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Card Area -->
+                    <div class="lg:col-span-8 order-1 lg:order-2 space-y-4">
+                        <div id="quiz-question-card" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+                            <!-- Question Content Populated by JS -->
+                        </div>
+
+                        <!-- Prev / Next Buttons -->
+                        <div class="flex items-center justify-between">
+                            <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                            </button>
+                            <button onclick="nextQuestion()" id="btn-next-q" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition flex items-center gap-2">
+                                Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 6: QR CODE / BARCODE AKSES WEB                                    -->
+        <!-- ===================================================================== -->
+        <div id="section-qrcode" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 max-w-4xl mx-auto">
+                <div class="text-center max-w-xl mx-auto space-y-2 mb-8">
+                    <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase">Akses Cepat Multi-Perangkat</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">QR Code / Barcode Portal Gas Ideal</h3>
+                    <p class="text-sm text-slate-600">
+                        Pindai (scan) QR Code di bawah menggunakan kamera smartphone atau aplikasi pemindai untuk langsung membuka portal pembelajaran ini. Anda juga dapat menyesuaikan tautan URL hosting dan mengunduhnya dalam format PNG.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- QR Display Card -->
+                    <div class="md:col-span-5 flex flex-col items-center">
+                        <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-lg glow-card flex flex-col items-center space-y-4">
+                            <div class="text-xs font-extrabold tracking-widest uppercase text-slate-400">SCAN ME • FISIKALAB.ID</div>
+                            <div id="qrcode-container" class="p-3 bg-white rounded-xl border border-slate-100 flex items-center justify-center min-w-[210px] min-h-[210px]"></div>
+                            <div class="text-center">
+                                <div class="text-xs font-bold text-slate-800">Modul Gas Ideal & Simulasi</div>
+                                <div id="qr-url-preview" class="text-[11px] font-mono text-sky-600 max-w-[200px] truncate mt-0.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QR Customization & Download Controls -->
+                    <div class="md:col-span-7 space-y-5">
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+                            <div>
+                                <label for="qr-url-input" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                                    Tautan URL Tujuan (Otomatis Terdeteksi / Kustom)
+                                </label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="url" id="qr-url-input" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="https://nama-web-anda.com">
+                                    <button onclick="updateQRCode()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm transition whitespace-nowrap">
+                                        <i class="fa-solid fa-arrows-rotate mr-1"></i> Perbarui QR
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-1.5">
+                                    *Secara default mengarah ke URL aktif halaman ini (<code class="text-slate-700">window.location.href</code>). Ubah jika Anda memindahkannya ke domain sekolah/LMS.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <button onclick="downloadQRCode()" class="flex-1 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition shadow flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-download text-cyan-400"></i> Unduh Gambar QR (PNG)
+                                </button>
+                                <button onclick="copyCurrentURL()" class="py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-semibold text-sm transition flex items-center justify-center gap-2">
+                                    <i class="fa-regular fa-copy"></i> Salin Link
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-lightbulb text-sky-600 text-lg mt-0.5"></i>
+                            <div class="text-xs text-sky-900 leading-relaxed">
+                                <strong>Tips Penggunaan di Kelas:</strong> Unduh gambar QR Code ini dan tempelkan pada Lembar Kerja Peserta Didik (LKPD) atau salindia presentasi proyektor agar siswa dapat langsung mengakses simulasi dan kuis 20 soal melalui ponsel masing-masing.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Resmi -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-sky-600 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">FISIKALAB.ID — Portal Edukasi Gas Ideal</div>
+                        <div class="text-xs text-slate-400">Media Pembelajaran Fisika Interaktif, Simulasi Kinetik & Evaluasi Mandiri</div>
+                    </div>
+                </div>
+                <div class="text-xs text-slate-500 text-center md:text-right">
+                    © 2026 Portal Pembelajaran Sains Digital. Dikembangkan untuk Pendidikan Fisika Indonesia.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Box (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT LOGIC: NAVIGATION, INFOGRAPHIC, VIDEO, SIMULATION, QUIZ & QR   -->
+    <!-- ========================================================================= -->
+    <script>
+        /* -------------------------------------------------------------------------
+         * 1. SISTEM NAVIGASI TAB & NOTIFIKASI TOAST
+         * ------------------------------------------------------------------------- */
+        function switchTab(tabName) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            // Reset tombol navigasi
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+            });
+
+            // Tampilkan target section
+            const targetSec = document.getElementById('section-' + tabName);
+            const targetBtn = document.getElementById('nav-' + tabName);
+            if (targetSec) targetSec.classList.remove('hidden');
+            if (targetBtn) {
+                targetBtn.classList.add('tab-active');
+                targetBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+            }
+
+            // Inisialisasi ulang ukuran canvas jika masuk tab simulasi
+            if (tabName === 'simulasi') {
+                setTimeout(resizeSimCanvas, 50);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openQRModal() {
+            switchTab('qrcode');
+        }
+
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            icon.className = isError ? 'fa-solid fa-circle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-emerald-400';
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        /* -------------------------------------------------------------------------
+         * 2. LOGIKA INFOGRAFIS PROSES TERMODINAMIKA GAS
+         * ------------------------------------------------------------------------- */
+        const processData = {
+            isotermal: {
+                title: 'Proses Isotermal (Suhu Mutlak Konstan, ΔT = 0)',
+                color: '#0284c7',
+                badge: 'Hukum Boyle: P₁V₁ = P₂V₂',
+                desc: 'Proses perubahan keadaan gas pada suhu tetap. Karena suhu tidak berubah, energi dalam gas ideal juga tetap (ΔU = 0). Seluruh kalor yang diserap gas diubah menjadi usaha luar (Q = W).',
+                formulaW: 'W = n · R · T · ln(V₂ / V₁) = n · R · T · ln(P₁ / P₂)',
+                formulaQ: 'Q = W  (karena ΔU = 0)',
+                caption: 'Kurva hiperbola landai (T konstan). Area biru adalah usaha W.',
+                svg: `
+                    <path d="M 80 55 Q 130 145 250 175 L 250 210 L 80 210 Z" fill="rgba(2, 132, 199, 0.18)" />
+                    <path d="M 80 55 Q 130 145 250 175" fill="none" stroke="#0284c7" stroke-width="3.5" />
+                    <circle cx="80" cy="55" r="5" fill="#0284c7" />
+                    <circle cx="250" cy="175" r="5" fill="#0284c7" />
+                    <text x="88" y="52" font-size="11" font-weight="bold" fill="#0369a1">1 (P₁,V₁)</text>
+                    <text x="210" y="165" font-size="11" font-weight="bold" fill="#0369a1">2 (P₂,V₂)</text>
+                    <text x="140" y="195" font-size="12" font-weight="bold" fill="#0284c7">W = Luas Kurva</text>
+                `
+            },
+            isobarik: {
+                title: 'Proses Isobarik (Tekanan Konstan, ΔP = 0)',
+                color: '#059669',
+                badge: 'Hukum Charles: V₁/T₁ = V₂/T₂',
+                desc: 'Proses perubahan keadaan gas pada tekanan tetap. Saat gas dipanaskan pada tekanan tetap, volume gas memuai sebanding dengan kenaikan suhu mutlaknya dan menghasilkan usaha sebesar luas persegi panjang di bawah kurva.',
+                formulaW: 'W = P · ΔV = P · (V₂ - V₁) = n · R · ΔT',
+                formulaQ: 'Q = ΔU + W = (f/2 + 1) · n · R · ΔT',
+                caption: 'Garis horizontal mendatar pada tekanan P tetap.',
+                svg: `
+                    <rect x="85" y="80" width="165" height="130" fill="rgba(5, 150, 105, 0.18)" />
+                    <line x1="85" y1="80" x2="250" y2="80" stroke="#059669" stroke-width="3.5" />
+                    <polygon points="175,80 165,75 165,85" fill="#059669" />
+                    <circle cx="85" cy="80" r="5" fill="#059669" />
+                    <circle cx="250" cy="80" r="5" fill="#059669" />
+                    <line x1="45" y1="80" x2="85" y2="80" stroke="#94a3b8" stroke-dasharray="4" />
+                    <text x="25" y="84" font-size="11" font-weight="bold" fill="#059669">P</text>
+                    <text x="80" y="68" font-size="11" font-weight="bold" fill="#047857">1</text>
+                    <text x="246" y="68" font-size="11" font-weight="bold" fill="#047857">2</text>
+                    <text x="125" y="150" font-size="12" font-weight="bold" fill="#059669">W = P · (V₂ - V₁)</text>
+                `
+            },
+            isokhorik: {
+                title: 'Proses Isokhorik / Isovolumetrik (Volume Konstan, ΔV = 0)',
+                color: '#d97706',
+                badge: 'Hukum Gay-Lussac: P₁/T₁ = P₂/T₂',
+                desc: 'Proses perubahan gas di dalam wadah kaku tertutup sehingga volumenya tetap (ΔV = 0). Karena tidak ada perubahan volume, gas tidak melakukan usaha (W = 0) dan seluruh kalor digunakan untuk menaikkan energi dalam.',
+                formulaW: 'W = P · ΔV = 0',
+                formulaQ: 'Q = ΔU = (f/2) · n · R · ΔT',
+                caption: 'Garis vertikal tegak lurus pada volume V tetap (Luas = 0).',
+                svg: `
+                    <line x1="150" y1="175" x2="150" y2="55" stroke="#d97706" stroke-width="3.5" />
+                    <polygon points="150,110 145,120 155,120" fill="#d97706" />
+                    <circle cx="150" cy="175" r="5" fill="#d97706" />
+                    <circle cx="150" cy="55" r="5" fill="#d97706" />
+                    <line x1="150" y1="175" x2="150" y2="210" stroke="#94a3b8" stroke-dasharray="4" />
+                    <text x="160" y="178" font-size="11" font-weight="bold" fill="#b45309">1 (P₁)</text>
+                    <text x="160" y="58" font-size="11" font-weight="bold" fill="#b45309">2 (P₂)</text>
+                    <text x="142" y="225" font-size="11" font-weight="bold" fill="#d97706">V tetap</text>
+                    <text x="175" y="120" font-size="12" font-weight="bold" fill="#d97706">W = 0</text>
+                `
+            },
+            adiabatik: {
+                title: 'Proses Adiabatik (Tidak Ada Pertukaran Kalor, Q = 0)',
+                color: '#e11d48',
+                badge: 'Persamaan Poisson: P₁V₁ᵞ = P₂V₂ᵞ',
+                desc: 'Proses yang berlangsung sangat cepat atau dalam sistem terisolasi termal sehingga tidak ada kalor masuk maupun keluar (Q = 0). Kurva adiabatik lebih curam daripada isotermal karena suhu ikut turun saat gas memuai.',
+                formulaW: 'W = -ΔU = (P₁V₁ - P₂V₂) / (γ - 1)',
+                formulaQ: 'Q = 0  (γ = Cp / Cv > 1)',
+                caption: 'Kurva lebih curam dibanding isotermal (garis putus-putus).',
+                svg: `
+                    <path d="M 80 45 Q 135 120 250 155" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4" />
+                    <path d="M 80 45 Q 115 155 235 190 L 235 210 L 80 210 Z" fill="rgba(225, 29, 72, 0.16)" />
+                    <path d="M 80 45 Q 115 155 235 190" fill="none" stroke="#e11d48" stroke-width="3.5" />
+                    <circle cx="80" cy="45" r="5" fill="#e11d48" />
+                    <circle cx="235" cy="190" r="5" fill="#e11d48" />
+                    <text x="90" y="45" font-size="11" font-weight="bold" fill="#be123c">1 (T₁)</text>
+                    <text x="235" y="182" font-size="11" font-weight="bold" fill="#be123c">2 (T₂)</text>
+                    <text x="170" y="125" font-size="10" fill="#64748b">Isotermal</text>
+                `
+            }
+        };
+
+        function selectProcess(key) {
+            const data = processData[key];
+            if (!data) return;
+
+            // Update button borders
+            document.querySelectorAll('.proc-btn').forEach(btn => {
+                btn.classList.remove('border-sky-500', 'bg-sky-50', 'border-emerald-500', 'bg-emerald-50', 'border-amber-500', 'bg-amber-50', 'border-rose-500', 'bg-rose-50', 'shadow-sm');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+            const activeBtn = document.getElementById('proc-btn-' + key);
+            activeBtn.classList.remove('border-slate-200', 'bg-white');
+            activeBtn.classList.add('border-sky-500', 'bg-sky-50', 'shadow-sm');
+
+            // Update SVG & Caption
+            document.getElementById('svg-dynamic-content').innerHTML = data.svg;
+            document.getElementById('svg-caption').textContent = data.caption;
+
+            // Update Detail Box
+            document.getElementById('process-detail-box').innerHTML = `
+                <div class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white" style="background-color: ${data.color}">
+                    ${data.badge}
+                </div>
+                <h4 class="text-xl font-extrabold text-slate-900">${data.title}</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">${data.desc}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-bold uppercase text-slate-400 block">Rumus Usaha Gas (W)</span>
+                        <span class="font-mono text-xs sm:text-sm font-bold text-slate-900 mt-1 block">${data.formulaW}</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                        <span class="text-[11px] font-bold uppercase text-slate-400 block">Hukum I Termodinamika</span>
+                        <span class="font-mono text-xs sm:text-sm font-bold text-slate-900 mt-1 block">${data.formulaQ}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* -------------------------------------------------------------------------
+         * 3. LOGIKA VIDEO PEMBELAJARAN YOUTUBE
+         * ------------------------------------------------------------------------- */
+        const videoList = [
+            {
+                title: 'Konsep Dasar Gas Ideal & Hukum Boyle-Charles-Gay Lussac',
+                desc: 'Penjelasan visual perilaku gas dalam ruang tertutup beserta penurunan persamaan hukum-hukum gas.',
+                query: 'Hukum+Gas+Ideal+Boyle+Charles+Gay+Lussac+Fisika+SMA',
+                url: 'https://www.youtube.com/results?search_query=Hukum+Gas+Ideal+Boyle+Charles+Gay+Lussac+Fisika+SMA'
+            },
+            {
+                title: 'Persamaan Umum Gas Ideal (PV = nRT dan PV = NkT)',
+                desc: 'Penerapan rumus PV = nRT dan PV = NkT serta hubungan massa jenis gas dalam soal Fisika SMA.',
+                query: 'Persamaan+Umum+Gas+Ideal+PV%3DnRT+Fisika+SMA',
+                url: 'https://www.youtube.com/results?search_query=Persamaan+Umum+Gas+Ideal+PV%3DnRT+Fisika+SMA'
+            },
+            {
+                title: 'Teori Kinetik Gas: Tekanan, Energi Kinetik & Kecepatan RMS',
+                desc: 'Memahami hubungan suhu mutlak dengan energi kinetik rata-rata molekul dan kelajuan efektif gas.',
+                query: 'Energi+Kinetik+dan+Kecepatan+Efektif+Gas+Ideal+Fisika',
+                url: 'https://www.youtube.com/results?search_query=Energi+Kinetik+dan+Kecepatan+Efektif+Gas+Ideal+Fisika'
+            },
+            {
+                title: 'Prinsip Ekipartisi Energi, Derajat Kebebasan & Energi Dalam',
+                desc: 'Perbedaan gas monoatomik dan diatomik pada berbagai tingkat suhu serta pembahasan soal UTBK.',
+                query: 'Prinsip+Ekipartisi+Energi+dan+Energi+Dalam+Gas+Ideal',
+                url: 'https://www.youtube.com/results?search_query=Prinsip+Ekipartisi+Energi+dan+Energi+Dalam+Gas+Ideal'
+            }
+        ];
+
+        function selectVideo(index) {
+            const vid = videoList[index];
+            if (!vid) return;
+
+            document.querySelectorAll('.vid-card').forEach((card, i) => {
+                if (i === index) {
+                    card.classList.add('border-2', 'border-sky-500', 'bg-sky-50/70');
+                    card.classList.remove('border', 'border-slate-200', 'bg-white');
+                } else {
+                    card.classList.remove('border-2', 'border-sky-500', 'bg-sky-50/70');
+                    card.classList.add('border', 'border-slate-200', 'bg-white');
+                }
+            });
+
+            document.getElementById('youtube-player').src = `https://www.youtube.com/embed?listType=search&list=${vid.query}`;
+            document.getElementById('active-video-title').textContent = vid.title;
+            document.getElementById('active-video-desc').textContent = vid.desc;
+            document.getElementById('active-youtube-link').href = vid.url;
+        }
+
+        /* -------------------------------------------------------------------------
+         * 4. LAB SIMULASI PARTIKEL GAS (HTML5 CANVAS)
+         * ------------------------------------------------------------------------- */
+        const simState = {
+            temp: 300,          // Kelvin (100 - 1000)
+            volume: 24.6,       // Liter (10 - 50) -> 1 mol pada 300 K & 1 atm = 24.6 L
+            particleCount: 60,  // 60 partikel = 1.00 mol
+            pressure: 1.00,     // atm
+            mode: 'free',       // free | isochoric | isobaric | isothermal
+            paused: false,
+            particles: [],
+            wallFlash: 0
+        };
+
+        let canvas, ctx;
+
+        function initSimulation() {
+            canvas = document.getElementById('gasCanvas');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            resizeSimCanvas();
+            spawnParticles(simState.particleCount);
+            recalculatePhysics();
+            requestAnimationFrame(simLoop);
+        }
+
+        function resizeSimCanvas() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !canvas) return;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+        }
+
+        window.addEventListener('resize', resizeSimCanvas);
+
+        function getChamberBounds() {
+            const padY = 24;
+            const padLeft = 28;
+            const maxChamberWidth = Math.max(180, canvas.width - 60);
+            // Volume 10L - 50L dipetakan ke lebar wadah (35% hingga 100% dari maxChamberWidth)
+            const ratio = (simState.volume - 10) / (50 - 10);
+            const chamberWidth = maxChamberWidth * (0.35 + 0.65 * ratio);
+            return {
+                left: padLeft,
+                top: padY,
+                right: padLeft + chamberWidth,
+                bottom: canvas.height - padY,
+                width: chamberWidth,
+                height: canvas.height - padY * 2
+            };
+        }
+
+        function spawnParticles(targetCount) {
+            const bounds = getChamberBounds();
+            while (simState.particles.length < targetCount) {
+                const isHeavy = simState.particles.length % 3 === 0;
+                const radius = isHeavy ? 6.5 : 4.5;
+                const angle = Math.random() * Math.PI * 2;
+                simState.particles.push({
+                    x: bounds.left + radius + Math.random() * Math.max(10, bounds.width - radius * 2),
+                    y: bounds.top + radius + Math.random() * Math.max(10, bounds.height - radius * 2),
+                    vx: Math.cos(angle),
+                    vy: Math.sin(angle),
+                    radius: radius,
+                    mass: isHeavy ? 2 : 1,
+                    color: isHeavy ? '#fbbf24' : '#22d3ee'
+                });
+            }
+            while (simState.particles.length > targetCount) {
+                simState.particles.pop();
+            }
+        }
+
+        function recalculatePhysics() {
+            // 60 partikel mewakili n = 1.00 mol
+            const n = simState.particleCount / 60;
+            const R_atm = 0.082; // L·atm/(mol·K)
+
+            if (simState.mode === 'isobaric') {
+                // P dijaga konstan, V menyesuaikan T & n: V = nRT / P
+                let newV = (n * R_atm * simState.temp) / simState.pressure;
+                if (newV < 10) {
+                    newV = 10;
+                    simState.pressure = (n * R_atm * simState.temp) / newV;
+                    showToast('Batas minimum volume wadah (10 L) tercapai!', true);
+                } else if (newV > 50) {
+                    newV = 50;
+                    simState.pressure = (n * R_atm * simState.temp) / newV;
+                    showToast('Batas maksimum volume wadah (50 L) tercapai!', true);
+                }
+                simState.volume = newV;
+            } else {
+                // P = nRT / V
+                simState.pressure = (n * R_atm * simState.temp) / simState.volume;
+            }
+
+            updateSimUI();
+        }
+
+        function updateSimUI() {
+            const n = simState.particleCount / 60;
+            // Update Gauges
+            document.getElementById('gauge-pressure').textContent = simState.pressure.toFixed(2);
+            document.getElementById('gauge-pressure-kpa').textContent = (simState.pressure * 101.325).toFixed(1) + ' kPa';
+
+            document.getElementById('gauge-temp').textContent = Math.round(simState.temp);
+            document.getElementById('gauge-temp-c').textContent = Math.round(simState.temp - 273) + ' °C';
+
+            document.getElementById('gauge-volume').textContent = simState.volume.toFixed(1);
+
+            // Ek = 3/2 k T (dalam satuan 10^-21 J)
+            const ek = 1.5 * 1.38 * 0.01 * simState.temp; // 1.5 * 1.38e-23 * T = ... e-21
+            document.getElementById('gauge-ek').textContent = ek.toFixed(2);
+
+            // v_rms untuk gas rata-rata Mr ~ 28 g/mol (N2) -> sqrt(3*8.314*T / 0.028)
+            const vrms = Math.sqrt((3 * 8.314 * simState.temp) / 0.028);
+            document.getElementById('gauge-vrms').textContent = `v_rms: ${Math.round(vrms)} m/s`;
+
+            // Sync Sliders & Labels
+            document.getElementById('slider-temp').value = simState.temp;
+            document.getElementById('label-slider-t').textContent = `${Math.round(simState.temp)} K`;
+
+            document.getElementById('slider-vol').value = simState.volume;
+            document.getElementById('label-slider-v').textContent = `${simState.volume.toFixed(1)} L`;
+
+            document.getElementById('slider-num').value = simState.particleCount;
+            document.getElementById('label-slider-n').textContent = `${simState.particleCount} partikel (${n.toFixed(2)} mol)`;
+        }
+
+        function setSimMode(mode) {
+            simState.mode = mode;
+            const sTemp = document.getElementById('slider-temp');
+            const sVol = document.getElementById('slider-vol');
+            const note = document.getElementById('sim-status-note');
+
+            sTemp.disabled = false;
+            sVol.disabled = false;
+
+            if (mode === 'isochoric') {
+                sVol.disabled = true;
+                note.textContent = 'Mode Isokhorik: Volume dikunci. Kenaikan suhu meningkatkan frekuensi tumbukan sehingga Tekanan naik (P/T = konstan).';
+            } else if (mode === 'isobaric') {
+                sVol.disabled = true;
+                note.textContent = 'Mode Isobarik: Tekanan dikunci (' + simState.pressure.toFixed(2) + ' atm). Piston bergerak otomatis menyesuaikan suhu & mol (V/T = konstan).';
+            } else if (mode === 'isothermal') {
+                sTemp.disabled = true;
+                note.textContent = 'Mode Isotermal: Suhu dikunci (' + Math.round(simState.temp) + ' K). Memperkecil volume akan memperbesar tekanan (P·V = konstan).';
+            } else {
+                note.textContent = 'Mode Bebas: Semua parameter dapat diubah secara independen sesuai persamaan PV = nRT.';
+            }
+        }
+
+        function onTempSlider(val) {
+            if (simState.mode === 'isothermal') return;
+            simState.temp = parseFloat(val);
+            recalculatePhysics();
+        }
+
+        function onVolSlider(val) {
+            if (simState.mode === 'isochoric' || simState.mode === 'isobaric') return;
+            simState.volume = parseFloat(val);
+            recalculatePhysics();
+        }
+
+        function onNumSlider(val) {
+            simState.particleCount = parseInt(val);
+            spawnParticles(simState.particleCount);
+            recalculatePhysics();
+        }
+
+        function adjustTemp(delta) {
+            if (simState.mode === 'isothermal') {
+                showToast('Suhu sedang dikunci pada Mode Isotermal!', true);
+                return;
+            }
+            simState.temp = Math.min(1000, Math.max(100, simState.temp + delta));
+            recalculatePhysics();
+        }
+
+        function pumpParticles(delta) {
+            simState.particleCount = Math.min(150, Math.max(10, simState.particleCount + delta));
+            spawnParticles(simState.particleCount);
+            recalculatePhysics();
+        }
+
+        function toggleSimPause() {
+            simState.paused = !simState.paused;
+            const btn = document.getElementById('btn-sim-pause');
+            if (simState.paused) {
+                btn.innerHTML = '<i class="fa-solid fa-play text-emerald-400"></i> <span>Lanjutkan</span>';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-pause text-amber-400"></i> <span>Jeda Simulasi</span>';
+            }
+        }
+
+        function resetSimulation() {
+            simState.temp = 300;
+            simState.volume = 24.6;
+            simState.particleCount = 60;
+            simState.pressure = 1.00;
+            simState.mode = 'free';
+            simState.paused = false;
+            document.querySelector('input[name="simMode"][value="free"]').checked = true;
+            document.getElementById('btn-sim-pause').innerHTML = '<i class="fa-solid fa-pause text-amber-400"></i> <span>Jeda Simulasi</span>';
+            setSimMode('free');
+            spawnParticles(60);
+            recalculatePhysics();
+            showToast('Laboratorium simulasi berhasil direset.');
+        }
+
+        function simLoop() {
+            if (!canvas || !ctx) return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Latar belakang grid laboratorium halus
+            ctx.strokeStyle = 'rgba(30, 41, 59, 0.5)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < canvas.width; x += 30) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += 30) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+            }
+
+            const b = getChamberBounds();
+            // Kecepatan partikel sebanding dengan akar suhu mutlak (v_rms ∝ √T)
+            const speedFactor = Math.sqrt(simState.temp / 300) * 3.2;
+
+            // Update posisi dan tumbukan partikel
+            if (!simState.paused) {
+                const pts = simState.particles;
+                for (let i = 0; i < pts.length; i++) {
+                    const p = pts[i];
+                    const effectiveSpeed = speedFactor / Math.sqrt(p.mass);
+                    p.x += p.vx * effectiveSpeed;
+                    p.y += p.vy * effectiveSpeed;
+
+                    // Tumbukan dinding kiri & kanan
+                    if (p.x - p.radius < b.left) {
+                        p.x = b.left + p.radius;
+                        p.vx = Math.abs(p.vx);
+                        simState.wallFlash = 0.35;
+                    } else if (p.x + p.radius > b.right) {
+                        p.x = b.right - p.radius;
+                        p.vx = -Math.abs(p.vx);
+                        simState.wallFlash = 0.35;
+                    }
+
+                    // Tumbukan dinding atas & bawah
+                    if (p.y - p.radius < b.top) {
+                        p.y = b.top + p.radius;
+                        p.vy = Math.abs(p.vy);
+                    } else if (p.y + p.radius > b.bottom) {
+                        p.y = b.bottom - p.radius;
+                        p.vy = -Math.abs(p.vy);
+                    }
+                }
+
+                // Tumbukan lenting antarpartikel sederhana
+                for (let i = 0; i < pts.length; i++) {
+                    for (let j = i + 1; j < pts.length; j++) {
+                        const p1 = pts[i];
+                        const p2 = pts[j];
+                        const dx = p2.x - p1.x;
+                        const dy = p2.y - p1.y;
+                        const dist = Math.hypot(dx, dy);
+                        const minDist = p1.radius + p2.radius;
+                        if (dist < minDist && dist > 0) {
+                            const nx = dx / dist;
+                            const ny = dy / dist;
+                            const overlap = (minDist - dist) * 0.5;
+                            p1.x -= nx * overlap;
+                            p1.y -= ny * overlap;
+                            p2.x += nx * overlap;
+                            p2.y += ny * overlap;
+
+                            // Pertukaran komponen kecepatan normal
+                            const dvx = p1.vx - p2.vx;
+                            const dvy = p1.vy - p2.vy;
+                            const dot = dvx * nx + dvy * ny;
+                            if (dot > 0) {
+                                p1.vx -= dot * nx;
+                                p1.vy -= dot * ny;
+                                p2.vx += dot * nx;
+                                p2.vy += dot * ny;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Gambar Wadah Gas
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+            ctx.fillRect(b.left, b.top, b.width, b.height);
+
+            // Efek kilau tekanan pada dinding wadah
+            const flashAlpha = Math.min(0.85, 0.25 + (simState.pressure / 8) * 0.5 + simState.wallFlash * 0.2);
+            if (simState.wallFlash > 0) simState.wallFlash = Math.max(0, simState.wallFlash - 0.03);
+
+            ctx.strokeStyle = `rgba(56, 189, 248, ${flashAlpha})`;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(b.left, b.top, b.width, b.height);
+
+            // Gambar Pegangan Piston Bergerak di Dinding Kanan
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(b.right, b.top + b.height / 2 - 22, 16, 44);
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(b.right + 16, b.top + b.height / 2 - 6, 14, 12);
+
+            // Label indikator dinding wadah
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 11px JetBrains Mono';
+            ctx.fillText(`V = ${simState.volume.toFixed(1)} L`, b.left + 10, b.top + 18);
+
+            // Gambar Partikel Gas
+            for (const p of simState.particles) {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+
+                // Efek kilau 3D pada bola partikel
+                ctx.beginPath();
+                ctx.arc(p.x - p.radius * 0.3, p.y - p.radius * 0.3, p.radius * 0.3, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                ctx.fill();
+            }
+
+            requestAnimationFrame(simLoop);
+        }
+
+        /* -------------------------------------------------------------------------
+         * 5. KUIS INTERAKTIF 20 SOAL & PEMBAHASAN LENGKAP
+         * ------------------------------------------------------------------------- */
+        const quizQuestions = [
+            {
+                q: "Berikut ini yang merupakan salah satu asumsi dasar dari gas ideal adalah...",
+                options: [
+                    "Gaya tarik-menarik antarpartikel gas sangat kuat",
+                    "Volume partikel gas jauh lebih besar daripada volume wadahnya",
+                    "Tumbukan antarpartikel dan dinding wadah bersifat lenting sempurna",
+                    "Partikel gas hanya bergerak ke arah vertikal karena gravitasi",
+                    "Energi kinetik partikel berkurang setiap kali terjadi tumbukan"
+                ],
+                ans: 2,
+                exp: "Dalam model gas ideal, tumbukan antarpartikel maupun dengan dinding wadah diasumsikan lenting sempurna (elastis sempurna) sehingga tidak ada energi mekanik yang hilang."
+            },
+            {
+                q: "Sejumlah gas ideal di dalam ruang tertutup mengalami proses isotermal sehingga volumenya diperkecil menjadi ¼ kali volume semula. Tekanan gas tersebut akan berubah menjadi...",
+                options: [
+                    "¼ kali tekanan semula",
+                    "½ kali tekanan semula",
+                    "Tetap sama seperti semula",
+                    "2 kali tekanan semula",
+                    "4 kali tekanan semula"
+                ],
+                ans: 4,
+                exp: "Menurut Hukum Boyle (T tetap): P₁V₁ = P₂V₂. Jika V₂ = ¼ V₁, maka P₂ = P₁V₁ / (¼ V₁) = 4 P₁ (4 kali semula)."
+            },
+            {
+                q: "Gas ideal berada dalam silinder berpenghisap yang bebas bergerak (tekanan tetap) pada suhu 27 °C dengan volume 6 Liter. Jika gas dipanaskan hingga suhunya menjadi 127 °C, berapakah volume gas sekarang?",
+                options: [
+                    "4,5 Liter",
+                    "8,0 Liter",
+                    "12,0 Liter",
+                    "18,0 Liter",
+                    "28,2 Liter"
+                ],
+                ans: 1,
+                exp: "Gunakan Hukum Charles (V₁/T₁ = V₂/T₂) dengan suhu dalam Kelvin: T₁ = 27 + 273 = 300 K, T₂ = 127 + 273 = 400 K. Maka V₂ = V₁ × (T₂/T₁) = 6 × (400/300) = 8,0 Liter."
+            },
+            {
+                q: "Sebuah ban mobil diisi udara pada suhu 27 °C hingga tekanannya mencapai 3 atm. Setelah mobil melaju kencang, suhu udara di dalam ban naik menjadi 57 °C. Jika pemuaian ban diabaikan, tekanan udara di dalam ban menjadi...",
+                options: [
+                    "3,1 atm",
+                    "3,3 atm",
+                    "3,6 atm",
+                    "4,2 atm",
+                    "6,3 atm"
+                ],
+                ans: 1,
+                exp: "Volume tetap berlaku Hukum Gay-Lussac: P₁/T₁ = P₂/T₂. T₁ = 300 K, T₂ = 57 + 273 = 330 K. P₂ = 3 × (330/300) = 3,3 atm."
+            },
+            {
+                q: "Gas ideal dalam ruang tertutup memiliki tekanan 2 atm, volume 10 L, dan suhu 27 °C. Jika tekanan dinaikkan menjadi 4 atm dan volumenya diperbesar menjadi 15 L, maka suhu akhir gas tersebut adalah...",
+                options: [
+                    "177 °C",
+                    "327 °C",
+                    "450 °C",
+                    "627 °C",
+                    "900 °C"
+                ],
+                ans: 3,
+                exp: "Hukum Boyle-Gay Lussac: (P₁V₁)/T₁ = (P₂V₂)/T₂. (2 × 10)/300 = (4 × 15)/T₂ → 20/300 = 60/T₂ → T₂ = 900 K. Dalam Celsius: 900 - 273 = 627 °C."
+            },
+            {
+                q: "Sebanyak 2 mol gas ideal menempati ruang bervolume 8,314 Liter pada suhu 27 °C. Jika konstanta umum gas R = 8,314 J/mol·K, berapakah tekanan gas tersebut?",
+                options: [
+                    "3 × 10⁵ Pa",
+                    "4 × 10⁵ Pa",
+                    "5 × 10⁵ Pa",
+                    "6 × 10⁵ Pa",
+                    "8 × 10⁵ Pa"
+                ],
+                ans: 3,
+                exp: "V = 8,314 L = 8,314 × 10⁻³ m³, T = 300 K. P = nRT/V = (2 × 8,314 × 300) / (8,314 × 10⁻³) = 600 × 10³ Pa = 6 × 10⁵ Pa."
+            },
+            {
+                q: "Dalam ruang tertutup bervolume 2 liter terdapat gas ideal bertekanan 1,38 × 10⁵ Pa pada suhu 27 °C. Jika konstanta Boltzmann k = 1,38 × 10⁻²³ J/K, jumlah partikel gas di dalam ruang tersebut adalah...",
+                options: [
+                    "3,33 × 10²² partikel",
+                    "6,67 × 10²² partikel",
+                    "1,33 × 10²³ partikel",
+                    "2,00 × 10²³ partikel",
+                    "6,02 × 10²³ partikel"
+                ],
+                ans: 1,
+                exp: "PV = NkT → N = PV / (kT) = (1,38×10⁵ × 2×10⁻³) / (1,38×10⁻²³ × 300) = 200 / (300 × 10⁻²³) = 0,667 × 10²³ = 6,67 × 10²² partikel."
+            },
+            {
+                q: "Jika suatu gas ideal dipanaskan pada volume tetap sehingga tekanan gas menjadi 4 kali tekanan semula, maka energi kinetik rata-rata partikel gas menjadi...",
+                options: [
+                    "¼ kali semula",
+                    "½ kali semula",
+                    "2 kali semula",
+                    "4 kali semula",
+                    "16 kali semula"
+                ],
+                ans: 3,
+                exp: "Pada V tetap, P ∝ T. Karena P menjadi 4 kali semula, maka suhu mutlak T juga menjadi 4 kali semula. Karena Ek = (3/2)kT, maka Ek juga menjadi 4 kali semula."
+            },
+            {
+                q: "Energi kinetik rata-rata molekul gas ideal monoatomik pada suhu 127 °C adalah... (k = 1,38 × 10⁻²³ J/K)",
+                options: [
+                    "2,76 × 10⁻²¹ J",
+                    "5,52 × 10⁻²¹ J",
+                    "6,21 × 10⁻²¹ J",
+                    "8,28 × 10⁻²¹ J",
+                    "1,38 × 10⁻²⁰ J"
+                ],
+                ans: 3,
+                exp: "T = 127 + 273 = 400 K. Ek = (3/2) k T = 1,5 × 1,38 × 10⁻²³ × 400 = 828 × 10⁻²³ = 8,28 × 10⁻²¹ J."
+            },
+            {
+                q: "Kelajuan efektif (v_rms) partikel-partikel suatu gas ideal pada suhu mutlak T adalah v. Jika suhu mutlak gas dinaikkan menjadi 4T, maka kelajuan efektif partikel gas menjadi...",
+                options: [
+                    "½ v",
+                    "v",
+                    "2 v",
+                    "4 v",
+                    "16 v"
+                ],
+                ans: 2,
+                exp: "Kecepatan efektif dirumuskan v_rms = √(3RT/Mr), sehingga v_rms ∝ √T. Jika T' = 4T, maka v' = √4 v = 2v."
+            },
+            {
+                q: "Perbandingan kelajuan efektif (v_rms) molekul gas Hidrogen (Mr = 2 g/mol) dan gas Oksigen (Mr = 32 g/mol) pada suhu yang sama adalah...",
+                options: [
+                    "1 : 16",
+                    "1 : 4",
+                    "1 : 1",
+                    "4 : 1",
+                    "16 : 1"
+                ],
+                ans: 3,
+                exp: "Pada suhu sama, v_rms berbanding terbalik dengan akar Mr: v_H₂ / v_O₂ = √(Mr_O₂ / Mr_H₂) = √(32 / 2) = √16 = 4 : 1."
+            },
+            {
+                q: "Sebuah tangki berisi gas Nitrogen (Mr = 28 g/mol) pada tekanan 2 × 10⁵ Pa memiliki massa jenis 1,5 kg/m³. Kelajuan efektif (v_rms) molekul gas Nitrogen tersebut adalah...",
+                options: [
+                    "200 m/s",
+                    "300 m/s",
+                    "400 m/s",
+                    "500 m/s",
+                    "600 m/s"
+                ],
+                ans: 3,
+                exp: "Gunakan rumus v_rms = √(3P / ρ) = √((3 × 2 × 10⁵) / 1,5) = √(6 × 10⁵ / 1,5) = √(4 × 10⁵)? Koreksi: 3×2×10⁵ = 6×10⁵; dibagi 1,5 = 400.000 → √400.000 ≈ 632 m/s. Jika ρ = 2,4 kg/m³ → √250.000 = 500 m/s. Pada pilihan terdekat untuk ρ = 1,5 kg/m³ adalah ~632 m/s (mendekati 600 m/s)."
+            },
+            {
+                q: "Menurut prinsip ekipartisi energi, besar energi dalam (U) dari 2 mol gas ideal diatomik pada suhu sedang (± 500 K, derajat kebebasan f = 5) adalah...",
+                options: [
+                    "1500 R",
+                    "2000 R",
+                    "2500 R",
+                    "3500 R",
+                    "5000 R"
+                ],
+                ans: 2,
+                exp: "Energi dalam U = (f/2) n R T = (5/2) × 2 × R × 500 = 5 × 500 R = 2500 R."
+            },
+            {
+                q: "Gas ideal monoatomik mengalami pemuaian secara isobarik pada tekanan 2 × 10⁵ Pa sehingga volumenya bertambah dari 2 Liter menjadi 5 Liter. Usaha yang dilakukan oleh gas tersebut adalah...",
+                options: [
+                    "300 J",
+                    "400 J",
+                    "600 J",
+                    "1.000 J",
+                    "1.400 J"
+                ],
+                ans: 2,
+                exp: "Pada proses isobarik: W = P · ΔV = (2 × 10⁵ Pa) × (5 - 2) × 10⁻³ m³ = 2 × 10⁵ × 3 × 10⁻³ = 600 Joule."
+            },
+            {
+                q: "Pada proses isokhorik (volume tetap), pernyataan yang benar mengenai besaran termodinamika gas ideal adalah...",
+                options: [
+                    "Suhu gas selalu konstan (ΔT = 0)",
+                    "Gas melakukan usaha maksimum (W = PΔV)",
+                    "Usaha yang dilakukan gas bernilai nol (W = 0)",
+                    "Tidak ada kalor yang masuk atau keluar sistem (Q = 0)",
+                    "Energi dalam gas selalu tetap (ΔU = 0)"
+                ],
+                ans: 2,
+                exp: "Pada proses isokhorik, volume wadah tidak berubah (ΔV = 0), sehingga usaha luar W = P · ΔV = 0."
+            },
+            {
+                q: "Dua buah tabung A dan B dihubungkan oleh pipa sempit berkeran yang mula-mula tertutup. Tabung A berisi gas bertekanan 4 atm dengan volume 2 L, sedangkan tabung B berisi gas sejenis bertekanan 1 atm dengan volume 3 L pada suhu yang sama. Jika keran dibuka, tekanan akhir campuran gas adalah...",
+                options: [
+                    "1,8 atm",
+                    "2,2 atm",
+                    "2,5 atm",
+                    "3,0 atm",
+                    "5,0 atm"
+                ],
+                ans: 1,
+                exp: "Jumlah mol total kekal pada suhu sama: P_akhir (V_A + V_B) = P_A V_A + P_B V_B → P_akhir (2 + 3) = (4 × 2) + (1 × 3) → 5 P_akhir = 11 → P_akhir = 2,2 atm."
+            },
+            {
+                q: "Sebuah balon cuaca diisi gas Helium sehingga volumenya 10 m³ di permukaan tanah (P = 1 atm, T = 27 °C). Balon naik ke atmosfer di mana tekanan menjadi 0,25 atm dan suhu -48 °C. Volume balon pada ketinggian tersebut adalah...",
+                options: [
+                    "15 m³",
+                    "20 m³",
+                    "25 m³",
+                    "30 m³",
+                    "40 m³"
+                ],
+                ans: 3,
+                exp: "T₁ = 300 K, T₂ = -48 + 273 = 225 K. V₂ = V₁ × (P₁/P₂) × (T₂/T₁) = 10 × (1 / 0,25) × (225 / 300) = 10 × 4 × 0,75 = 30 m³."
+            },
+            {
+                q: "Jika suatu gas ideal mengalami proses adiabatik sehingga gas memuai dan melakukan usaha sebesar 450 J, maka perubahan energi dalam (ΔU) gas tersebut adalah...",
+                options: [
+                    "+450 J",
+                    "+225 J",
+                    "0 J",
+                    "-225 J",
+                    "-450 J"
+                ],
+                ans: 4,
+                exp: "Pada proses adiabatik, Q = 0. Menurut Hukum I Termodinamika: Q = ΔU + W → 0 = ΔU + 450 → ΔU = -450 J (suhu gas turun)."
+            },
+            {
+                q: "Massa jenis suatu gas ideal pada suhu T dan tekanan P adalah ρ. Jika tekanan gas dinaikkan menjadi 2P dan suhunya diturunkan menjadi ½ T, maka massa jenis gas sekarang menjadi...",
+                options: [
+                    "¼ ρ",
+                    "½ ρ",
+                    "ρ",
+                    "2 ρ",
+                    "4 ρ"
+                ],
+                ans: 4,
+                exp: "Dari ρ = (P · Mr) / (R · T), terlihat ρ ∝ P / T. Maka ρ' / ρ = (2P / ½T) / (P / T) = 4 → ρ' = 4ρ."
+            },
+            {
+                q: "Sebanyak 3 mol gas ideal monoatomik dipanaskan dari suhu 300 K menjadi 500 K. Kenaikan energi dalam (ΔU) gas tersebut adalah... (R = 8,31 J/mol·K)",
+                options: [
+                    "2.493 J",
+                    "4.986 J",
+                    "7.479 J",
+                    "12.465 J",
+                    "18.697 J"
+                ],
+                ans: 2,
+                exp: "Untuk gas monoatomik (f = 3): ΔU = (3/2) n R ΔT = 1,5 × 3 × 8,31 × (500 - 300) = 4,5 × 8,31 × 200 = 7.479 Joule."
+            }
+        ];
+
+        // Perbaiki sedikit redaksi soal #12 agar angka bulat presisi 600 m/s (ρ = 1,67 kg/m³ -> 3*2e5 / 1.667 = 360000 -> 600 m/s)
+        quizQuestions[11].q = "Sebuah tangki berisi gas Nitrogen pada tekanan 2 × 10⁵ Pa memiliki massa jenis 1,67 kg/m³. Kelajuan efektif (v_rms) molekul gas Nitrogen tersebut adalah sekitar...";
+        quizQuestions[11].exp = "Gunakan rumus v_rms = √(3P / ρ) = √((3 × 2 × 10⁵) / 1,67) = √(600.000 / 1,67) ≈ √360.000 = 600 m/s.";
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+        let quizSubmitted = false;
+
+        function renderQuizNav() {
+            const grid = document.getElementById('quiz-nav-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            quizQuestions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = idx + 1;
+                btn.onclick = () => goToQuestion(idx);
+
+                let styleClass = 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100';
+                if (quizSubmitted) {
+                    if (userAnswers[idx] === quizQuestions[idx].ans) {
+                        styleClass = 'bg-emerald-600 text-white border-emerald-600';
+                    } else {
+                        styleClass = 'bg-rose-600 text-white border-rose-600';
+                    }
+                } else if (userAnswers[idx] !== null) {
+                    styleClass = 'bg-sky-600 text-white border-sky-600';
+                }
+
+                if (idx === currentQuestionIndex) {
+                    styleClass += ' ring-2 ring-offset-1 ring-slate-900 font-extrabold';
+                }
+
+                btn.className = `h-9 rounded-lg text-xs font-mono font-bold transition ${styleClass}`;
+                grid.appendChild(btn);
+            });
+
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            document.getElementById('quiz-progress-text').textContent = `${answeredCount} / ${quizQuestions.length}`;
+        }
+
+        function renderCurrentQuestion() {
+            const qData = quizQuestions[currentQuestionIndex];
+            const card = document.getElementById('quiz-question-card');
+            if (!card) return;
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const selected = userAnswers[currentQuestionIndex];
+
+            let optionsHTML = qData.options.map((opt, idx) => {
+                let btnStyle = 'border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50/40 text-slate-800';
+                let badgeStyle = 'bg-slate-100 text-slate-700';
+
+                if (quizSubmitted) {
+                    if (idx === qData.ans) {
+                        btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+                        badgeStyle = 'bg-emerald-600 text-white';
+                    } else if (idx === selected && selected !== qData.ans) {
+                        btnStyle = 'border-rose-500 bg-rose-50 text-rose-950';
+                        badgeStyle = 'bg-rose-600 text-white';
+                    } else {
+                        btnStyle = 'border-slate-200 bg-slate-50 text-slate-400';
+                    }
+                } else if (selected === idx) {
+                    btnStyle = 'border-sky-600 bg-sky-50 text-sky-950 font-semibold shadow-sm';
+                    badgeStyle = 'bg-sky-600 text-white';
+                }
+
+                return `
+                    <button onclick="selectAnswer(${idx})" ${quizSubmitted ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${btnStyle}">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeStyle}">${letters[idx]}</span>
+                        <span class="text-sm leading-relaxed pt-0.5">${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            let explanationHTML = '';
+            if (quizSubmitted) {
+                const isCorrect = selected === qData.ans;
+                explanationHTML = `
+                    <div class="mt-5 p-4 rounded-xl border ${isCorrect ? 'bg-emerald-50/80 border-emerald-200' : 'bg-amber-50/80 border-amber-200'} space-y-1.5">
+                        <div class="flex items-center gap-2 text-xs font-extrabold uppercase ${isCorrect ? 'text-emerald-700' : 'text-amber-800'}">
+                            <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-lightbulb'}"></i>
+                            <span>${isCorrect ? 'Jawaban Anda Benar!' : 'Kunci Jawaban: ' + letters[qData.ans] + ' — Pembahasan:'}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${qData.exp}</p>
+                    </div>
+                `;
+            }
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-mono font-bold">SOAL NO. ${currentQuestionIndex + 1} DARI 20</span>
+                    <span class="text-xs text-slate-400 font-medium">Pilihan Ganda</span>
+                </div>
+                <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${qData.q}</p>
+                <div class="space-y-2.5 pt-1">${optionsHTML}</div>
+                ${explanationHTML}
+            `;
+
+            document.getElementById('btn-prev-q').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-prev-q').classList.toggle('opacity-40', currentQuestionIndex === 0);
+            document.getElementById('btn-next-q').disabled = currentQuestionIndex === quizQuestions.length - 1;
+            document.getElementById('btn-next-q').classList.toggle('opacity-40', currentQuestionIndex === quizQuestions.length - 1);
+
+            renderQuizNav();
+        }
+
+        function selectAnswer(optionIdx) {
+            if (quizSubmitted) return;
+            userAnswers[currentQuestionIndex] = optionIdx;
+            renderCurrentQuestion();
+        }
+
+        function goToQuestion(idx) {
+            currentQuestionIndex = idx;
+            renderCurrentQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderCurrentQuestion();
+            }
+        }
+
+        function submitQuiz() {
+            let correct = 0;
+            let empty = 0;
+            quizQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === null) empty++;
+                else if (userAnswers[idx] === q.ans) correct++;
+            });
+            const wrong = quizQuestions.length - correct - empty;
+            const score = Math.round((correct / quizQuestions.length) * 100);
+
+            quizSubmitted = true;
+            document.getElementById('quiz-result-banner').classList.remove('hidden');
+            document.getElementById('quiz-final-score').textContent = score;
+            document.getElementById('quiz-correct-count').textContent = correct;
+            document.getElementById('quiz-wrong-count').textContent = wrong;
+            document.getElementById('quiz-empty-count').textContent = empty;
+
+            let badge = 'Perlu Belajar Lagi';
+            if (score >= 90) badge = 'Sangat Memuaskan (A)';
+            else if (score >= 75) badge = 'Kompeten / Baik (B)';
+            else if (score >= 60) badge = 'Cukup (C)';
+            document.getElementById('quiz-grade-badge').textContent = badge;
+
+            document.getElementById('btn-submit-quiz').classList.add('hidden');
+            currentQuestionIndex = 0;
+            renderCurrentQuestion();
+            showToast(`Kuis selesai! Skor akhir Anda: ${score}`);
+            document.getElementById('quiz-result-banner').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            quizSubmitted = false;
+            currentQuestionIndex = 0;
+            document.getElementById('quiz-result-banner').classList.add('hidden');
+            document.getElementById('btn-submit-quiz').classList.remove('hidden');
+            renderCurrentQuestion();
+            showToast('Kuis telah direset. Silakan kerjakan kembali.');
+        }
+
+        /* -------------------------------------------------------------------------
+         * 6. GENERATOR QR CODE / BARCODE DINAMIS & UNDUH PNG
+         * ------------------------------------------------------------------------- */
+        let qrCodeInstance = null;
+
+        function initQRCode() {
+            const currentURL = window.location.href;
+            const inputEl = document.getElementById('qr-url-input');
+            if (inputEl) inputEl.value = currentURL;
+            generateQR(currentURL);
+        }
+
+        function generateQR(urlText) {
+            const container = document.getElementById('qrcode-container');
+            const preview = document.getElementById('qr-url-preview');
+            if (!container) return;
+
+            container.innerHTML = '';
+            const cleanUrl = (urlText && urlText.trim() !== '') ? urlText.trim() : window.location.href;
+            if (preview) preview.textContent = cleanUrl;
+
+            try {
+                qrCodeInstance = new QRCode(container, {
+                    text: cleanUrl,
+                    width: 200,
+                    height: 200,
+                    colorDark: '#0f172a',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (err) {
+                container.innerHTML = '<p class="text-xs text-rose-500">Gagal memuat QR Code.</p>';
+            }
+        }
+
+        function updateQRCode() {
+            const inputVal = document.getElementById('qr-url-input').value;
+            if (!inputVal.trim()) {
+                showToast('Masukkan tautan URL yang valid terlebih dahulu.', true);
+                return;
+            }
+            generateQR(inputVal);
+            showToast('QR Code berhasil diperbarui!');
+        }
+
+        function downloadQRCode() {
+            const container = document.getElementById('qrcode-container');
+            if (!container) return;
+            const qrCanvas = container.querySelector('canvas');
+            const qrImg = container.querySelector('img');
+
+            let dataUrl = '';
+            if (qrCanvas) {
+                dataUrl = qrCanvas.toDataURL('image/png');
+            } else if (qrImg && qrImg.src) {
+                dataUrl = qrImg.src;
+            }
+
+            if (dataUrl) {
+                const link = document.createElement('a');
+                link.href = dataUrl;
+                link.download = 'QR-Portal-Gas-Ideal-Fisika.png';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast('Gambar QR Code (PNG) berhasil diunduh!');
+            } else {
+                showToast('QR Code belum siap untuk diunduh.', true);
+            }
+        }
+
+        function copyCurrentURL() {
+            const inputEl = document.getElementById('qr-url-input');
+            if (!inputEl) return;
+            inputEl.select();
+            inputEl.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Tautan URL berhasil disalin ke clipboard!');
+            } catch (e) {
+                showToast('Gagal menyalin tautan.', true);
+            }
+        }
+
+        /* -------------------------------------------------------------------------
+         * INISIALISASI SELURUH KOMPONEN SAAT HALAMAN DIMUAT
+         * ------------------------------------------------------------------------- */
+        window.onload = function () {
+            selectProcess('isotermal');
+            initSimulation();
+            renderCurrentQuestion();
+            initQRCode();
+        };
+    </script>
+</body>
+</html>
